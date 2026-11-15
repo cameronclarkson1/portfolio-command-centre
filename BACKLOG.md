@@ -78,9 +78,11 @@ Local `_ttm()` in `build_scoring_inputs()` now annualises by n/n_actual for <4 q
 `_fcf_ttm` now uses `ttm_sum(_cashflow, "free_cash_flow")`.
 12 regression tests in `test_h3_fcf_per_share.py`.
 
-**H-4 · FCF CAGR is 3-quarter window exponentiated as 3-year CAGR — FIXED (`7f6423f`)**  
-Now compares TTM `cashflows[:4]` vs TTM `cashflows[8:12]`; requires 12+ quarters.
-16 regression tests in `test_h4_fcf_cagr.py`.
+**H-4 · FCF CAGR is 3-quarter window exponentiated as 3-year CAGR — FIXED (`7f6423f`, corrected `1647c87`)**  
+Initial fix (`7f6423f`) used `cashflows[8:12]` (2-year gap) with a 1/3 exponent — mathematically wrong.
+Corrected (`1647c87`): now compares TTM `cashflows[0:4]` (ends T) vs `cashflows[12:16]` (ends T−3yr);
+elapsed time = 3 years, exponent 1/3 is correct. Requires 16+ quarters.
+19 regression tests in `test_h4_fcf_cagr.py`.
 
 ### MEDIUM
 
@@ -137,4 +139,4 @@ why it would help, estimated complexity, and whether it requires approval.*
 | Nov 2026 | Cycle 4: Full read-only audit. Identified 2 critical bugs (ND/EBITDA single-quarter EBITDA; REIT early-stage misclassification), 4 high, 5 medium, 3 low findings. BACKLOG updated. No application code changed. |
 | Nov 2026 | Deployment: Vercel account upgraded Hobby → Pro. Resolved hourly cron rejection (`0 * * * *` in `nextjs-frontend/vercel.json` for `/api/keepalive`). Fixed `next-env.d.ts` dev→production types path. Pushed 8ee1c0e to trigger redeploy. |
 | Nov 2026 | Cycle 5: Fixed C-1 (ND/EBITDA single-quarter EBITDA, scoring_service.py, 97bdd40) and C-2 (REIT early-stage misclassification, valuation_engine.py, 377de04). 52 new regression tests added. 130/130 tests pass. Pushed to origin/master. |
-| Nov 2026 | Cycle 6: Fixed all 10 audit findings (H-1 through L-3). Key fixes: TTM annualisation in scoring/fundamentals (H-1, H-3), FCF CAGR 12-quarter window (H-4), quarterly revenue aggregation (H-2), negative equity guard in EV models (M-4), zero-as-valid in completeness checks (M-2), ttm_sum in select_models (M-3), val_inputs TTL 1h (L-1), graceful empty estimates (L-2), CORS from env var (L-3). 101 new regression tests added. 231/231 tests pass. |
+| Nov 2026 | Cycle 6: Fixed all 10 audit findings (H-1 through L-3). Key fixes: TTM annualisation in scoring/fundamentals (H-1, H-3), FCF CAGR true 3-year TTM-to-TTM window (H-4, corrected 1647c87 — cashflows[12:16], 16q min), quarterly revenue aggregation (H-2), negative equity guard in EV models (M-4), zero-as-valid in completeness checks (M-2), ttm_sum in select_models (M-3), val_inputs TTL 1h (L-1), graceful empty estimates (L-2), CORS from env var (L-3). 104 new regression tests added. 234/234 tests pass. |
