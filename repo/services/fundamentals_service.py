@@ -391,12 +391,14 @@ def get_valuation_inputs(ticker: str, price: float | None = None, sector: str = 
     inputs["analyst_pt_high"]      = analyst_pt_high
     inputs["analyst_pt_low"]       = analyst_pt_low
 
-    # ── EBIT margin ───────────────────────────────────────────────────────────
-    latest_income = income[0] if income else {}
-    ebit_margin = latest_income.get("operating_margin")
-    if ebit_margin is None and latest_income.get("operating_income") and latest_income.get("revenue"):
-        ebit_margin = latest_income["operating_income"] / latest_income["revenue"]
-    if ebit_margin is None:
+    # ── EBIT margin (TTM) ─────────────────────────────────────────────────────
+    # Use TTM operating income / TTM revenue to avoid seasonal single-quarter distortion.
+    _op_inc_ttm = _ttm(income, "operating_income")
+    _rev_ttm    = _ttm(income, "revenue") or _ttm(income, "totalRevenue")
+    if _op_inc_ttm is not None and _rev_ttm:
+        ebit_margin = _op_inc_ttm / _rev_ttm
+    else:
+        ebit_margin = None
         warnings.append("EBIT margin could not be calculated")
     inputs["ebit_margin"] = ebit_margin
 

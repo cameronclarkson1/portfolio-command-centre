@@ -91,10 +91,10 @@ class TestNdEbitdaCalculation:
         assert r["net_debt_to_ebitda"] == pytest.approx(2.0)  # 10000/5000
 
     def test_three_quarters_available(self):
-        """Only 3 quarterly records: use the sum of those 3 quarters."""
-        # 3 quarters × 500 = 1500 (no annualisation for ND/EBITDA)
+        """Only 3 quarterly records: annualise EBITDA by 4/3 so the ratio uses a full-year denominator."""
+        # 3 quarters × 500 = 1500, annualised = 1500 × (4/3) = 2000
         r = _result([{"ebitda": 500}] * 3, balance_net_debt=3000)
-        assert r["net_debt_to_ebitda"] == pytest.approx(2.0)  # 3000/1500
+        assert r["net_debt_to_ebitda"] == pytest.approx(1.5)  # 3000/2000
 
     def test_zero_ebitda_returns_none(self):
         """Zero EBITDA: guard prevents division; ratio must be None."""

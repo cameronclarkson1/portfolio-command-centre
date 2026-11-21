@@ -84,10 +84,10 @@ FUNDAMENTALS_FIELDS = [
 ]
 
 DCF_INPUT_FIELDS = [
-    "revenue", "revenue_growth", "ebit_margin", "tax_rate",
-    "depreciation", "capex", "working_capital_change",
-    "free_cash_flow", "wacc", "terminal_growth",
-    "shares_outstanding", "net_debt",
+    "revenue_ttm", "revenue_growth", "ebit_margin", "tax_rate",
+    "depreciation", "capex",
+    "free_cash_flow", "wacc_estimate", "terminal_growth",
+    "shares_out", "net_debt",
 ]
 
 DIVIDEND_MODEL_FIELDS = [

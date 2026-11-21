@@ -83,7 +83,7 @@ def score_quality(d: dict) -> Optional[float]:
     ni  = d.get("net_income")
     if _is_valid(fcf) and _is_valid(ni) and ni != 0:
         fcf_quality_score = _band(fcf / ni, [
-            (-math.inf, 0), (0.00, 5), (0.40, 30), (0.60, 50),
+            (0.00, 0), (0.40, 30), (0.60, 50),
             (0.80, 70), (1.00, 90), (math.inf, 100)
         ])
     else:
@@ -552,7 +552,7 @@ def build_scoring_inputs(
     balance = s.get("balance", [])
     if balance and incomes:
         net_debt_v = _safe_float((balance[0] or {}).get("net_debt"))
-        ebitda_ttm = sum((_safe_float((r or {}).get("ebitda")) or 0.0) for r in incomes[:4])
+        ebitda_ttm = _ttm(incomes, "ebitda") or 0.0
         if _is_valid(net_debt_v) and ebitda_ttm > 0:
             d["net_debt_to_ebitda"] = net_debt_v / ebitda_ttm
 

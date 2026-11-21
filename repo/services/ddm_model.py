@@ -7,6 +7,7 @@ Requires: consistent dividend payment and stable long-term growth outlook.
 Fair Value = DPS × (1 + g) / (cost_of_equity - g)
 """
 
+from utils.financial_calcs import ttm_sum
 from utils.logging_utils import get_logger
 
 log = get_logger(__name__)
@@ -41,7 +42,7 @@ def run_ddm(ticker: str, bucket: str, ratios: dict, statements: dict, price: flo
         # Fallback: payout_ratio × TTM EPS
         payout = (ratios or {}).get("payout_ratio")
         income = (statements or {}).get("income") or []
-        eps_ttm = sum((q.get("eps") or 0) for q in income[:4])
+        eps_ttm = ttm_sum(income, "eps")
         if payout and eps_ttm and eps_ttm > 0:
             dps = payout * eps_ttm
             warnings.append("Dividend per share estimated from payout ratio × TTM EPS")
