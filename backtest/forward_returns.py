@@ -30,6 +30,7 @@ from dotenv import load_dotenv
 load_dotenv(os.path.join(os.path.dirname(__file__), '..', 'repo', '.env'))
 
 import yfinance as yf
+import pandas as pd
 
 SNAPSHOT_DIR  = Path(__file__).parent / "snapshots"
 HORIZON_DAYS  = {"1m": 21, "3m": 63, "6m": 126, "12m": 252}
@@ -76,11 +77,18 @@ def fetch_price_at_horizon(ticker: str, snapshot_date: str, trading_days: int) -
         )
         if hist.empty:
             return None
+        # Flatten multi-level columns (yfinance ≥0.2 returns ('Close', ticker))
+        close = hist["Close"]
+        if isinstance(close, pd.DataFrame):
+            close = close.iloc[:, 0]
+        close = close.dropna()
+        if close.empty:
+            return None
         # Take the row closest to our target trading-day count
-        if len(hist) >= trading_days:
-            return round(float(hist["Close"].iloc[trading_days - 1]), 4)
+        if len(close) >= trading_days:
+            return round(float(close.iloc[trading_days - 1]), 4)
         else:
-            return round(float(hist["Close"].iloc[-1]), 4)   # best available
+            return round(float(close.iloc[-1]), 4)   # best available
     except Exception:
         return None
 
@@ -130,7 +138,7 @@ def run(snapshot_date: str, horizon: str) -> None:
             "models_ok":          rec.get("models_ok", ""),
         }
         return_rows.append(row)
-        print(f"${p0:.2f} → ${ph:.2f}  return={total_return*100:+.1f}%  [{rec.get('rating','')}]")
+        print(f"${p0:.2f} -> ${ph:.2f}  return={total_return*100:+.1f}%  [{rec.get('rating','')}]")
 
     # Write CSV
     with open(out_csv, "w", newline="", encoding="utf-8") as f:

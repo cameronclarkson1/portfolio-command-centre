@@ -1,0 +1,94 @@
+{
+  "snapshot_date": "2026-07-18",
+  "horizon": "1m",
+  "tickers_scored": 503,
+  "tickers_missing": 0,
+  "missing_tickers": [],
+  "survivorship_note": "0 tickers had no data at horizon \u2014 likely delisted/acquired. These are EXCLUDED from analysis, creating upward survivorship bias. Bias magnitude: ~0.0% of universe.",
+  "by_rating": {
+    "Undervalued": {
+      "count": 138,
+      "mean_return": 0.073232,
+      "median_return": 0.063548,
+      "positive_pct": 0.7609
+    },
+    "Slightly Undervalued": {
+      "count": 39,
+      "mean_return": 0.02611,
+      "median_return": 0.011429,
+      "positive_pct": 0.6154
+    },
+    "Fairly Valued": {
+      "count": 29,
+      "mean_return": 0.034939,
+      "median_return": 0.019459,
+      "positive_pct": 0.6207
+    },
+    "Slightly Overvalued": {
+      "count": 60,
+      "mean_return": 0.031787,
+      "median_return": 0.018642,
+      "positive_pct": 0.55
+    },
+    "Overvalued": {
+      "count": 237,
+      "mean_return": 0.033054,
+      "median_return": 0.026726,
+      "positive_pct": 0.6498
+    }
+  },
+  "by_bucket": {
+    "healthcare": {
+      "count": 54,
+      "mean_return": 0.058209
+    },
+    "technology": {
+      "count": 86,
+      "mean_return": 0.108528
+    },
+    "consumer_discretionary": {
+      "count": 50,
+      "mean_return": 0.030002
+    },
+    "insurance": {
+      "count": 23,
+      "mean_return": 0.008428
+    },
+    "consumer_staples": {
+      "count": 28,
+      "mean_return": -0.003796
+    },
+    "utilities": {
+      "count": 31,
+      "mean_return": -0.026035
+    },
+    "early_stage": {
+      "count": 26,
+      "mean_return": 0.071195
+    },
+    "industrials": {
+      "count": 72,
+      "mean_return": 0.03222
+    },
+    "financials": {
+      "count": 46,
+      "mean_return": 0.038485
+    },
+    "reit": {
+      "count": 29,
+      "mean_return": -0.010093
+    },
+    "energy": {
+      "count": 21,
+      "mean_return": 0.060751
+    },
+    "materials": {
+      "count": 18,
+      "mean_return": 0.028281
+    },
+    "communication": {
+      "count": 19,
+      "mean_return": 0.062518
+    }
+  }
+}
